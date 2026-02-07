@@ -124,4 +124,8 @@ window.onclick = function (event) {
 }
 
 // Initialize when DOM loads
-document.addEventListener('DOMContentLoaded', initDropdown);
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initDropdown);
+} else {
+    initDropdown();
+}
