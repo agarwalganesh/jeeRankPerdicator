@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JEE Main Rank & College Predictor 2026 | PW IOI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="#" class="logo">
+            <!-- Replace 'logo.png' with your actual logo file -->
+            <img src="logo.png" alt="Institute of Innovation" class="logo-img"
+                onerror="this.style.display='none'; document.getElementById('logo-text').style.display='flex'">
+
+            <!-- Fallback Text Logo -->
+            <div class="logo-text-fallback" id="logo-text" style="display:none;">
+                <span class="logo-title">Institute of</span>
+                <span class="logo-subtitle">Innovation</span>
+            </div>
+        </a>
+        <div>
+            <button class="nav-btn">Register Now</button>
+        </div>
+    </nav>
+
+    <section class="hero-section">
+        <!-- LEFT COLUMN: Content -->
+        <div class="hero-left">
+
+
+            <div class="hero-title-group">
+                <span class="hero-title-blue">JEE Main</span>
+                <span class="hero-title-black">Rank Predictor 2026</span>
+            </div>
+
+            <p class="hero-desc">
+                You will go through an overall development, industry-relevant learning, real-world experience through
+                internships and projects, and a focus on creative, out-of-the-box thinking & PWIOI Students with
+                advanced algorithms.
+            </p>
+
+            <div class="collab-box">
+                Made in Collaboration with:
+                <div class="collab-pill">
+                    STUDENTS of IIT'S <span>✕</span>
+                    <span>PWIOI STUDENTS</span>
+                </div>
+            </div>
+
+            <div class="stat-cards-row">
+                <div class="mini-stat-card">
+                    <div class="mini-icon">👥</div>
+                    <div class="mini-info">
+                        <h4>Many</h4>
+                        <p>Students Predicted</p>
+                    </div>
+                </div>
+                <div class="mini-stat-card">
+                    <div class="mini-icon green">↗</div>
+                    <div class="mini-info">
+                        <h4>College Insights</h4>
+                        <p>Rank Prediction</p>
+                    </div>
+                </div>
+                <div class="mini-stat-card">
+                    <div class="mini-icon orange">🏅</div>
+                    <div class="mini-info">
+                        <h4>IIT Alumni</h4>
+                        <p>Build & Verified</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT COLUMN: Form -->
+        <div class="hero-right">
+            <div class="form-card">
+                <div class="form-warning">
+                    ⚡ Fill all the fields below to get better results
+                </div>
+                <div class="form-body">
+                    <form onsubmit="calculateRank(event)">
+                        <div class="form-group">
+                            <label class="form-label">Select Input Type <span class="required-star">*</span></label>
+                            <select class="form-select" id="input-type-select" onchange="toggleInputType()">
+                                <option value="marks">Marks</option>
+                                <option value="percentile">Percentile</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" id="input-label-dynamic">JEE Main Marks <span
+                                    class="required-star">*</span></label>
+                            <input type="number" class="form-input" id="input-val" placeholder="Enter Marks" required
+                                min="0" oninput="validateInput(this)">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Category <span class="required-star">*</span></label>
+                            <select class="form-select">
+                                <option>Choose Category</option>
+                                <option>General</option>
+                                <option>EWS</option>
+                                <option>OBC-NCL</option>
+                                <option>SC</option>
+                                <option>ST</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Seat Pool <span class="required-star">*</span></label>
+                            <div class="radio-group">
+                                <label class="radio-btn">
+                                    <input type="radio" name="gender" value="neutral" checked> Gender Neutral
+                                </label>
+                                <label class="radio-btn">
+                                    <input type="radio" name="gender" value="female"> Female
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">12th Class Domicile State <span
+                                    class="required-star">*</span></label>
+                            <div class="custom-dropdown" id="domicile-dropdown">
+                                <div class="dropdown-trigger" onclick="toggleDropdown()">
+                                    <span id="selected-state">Select 12th Class Domicile State</span>
+                                    <span>▼</span>
+                                </div>
+                                <div class="dropdown-options" id="dropdown-options">
+                                    <!-- Options populated by JS -->
+                                </div>
+                                <input type="hidden" id="domicile-state-input" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="predict-btn">Predict</button>
+
+                        <div class="form-footer">
+                            <span>🛡️</span> No Hidden Charges, 100% Free
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features-section">
+        <div class="section-header">
+            <h2>Why Choose This Tool?</h2>
+            <p>Trusted by thousands of students for accurate college predictions.</p>
+        </div>
+        <div class="grid-3">
+            <div class="card">
+                <div class="icon-box">📊</div>
+                <h3>Rank Prediction</h3>
+                <p>Input marks or percentile to know your expected rank & college with high precision.</p>
+            </div>
+            <div class="card">
+                <div class="icon-box">🎓</div>
+                <h3>College Match</h3>
+                <p>Predictions backed by past year cut-offs, seat matrix, and counselling data.</p>
+            </div>
+            <div class="card">
+                <div class="icon-box">⚡</div>
+                <h3>AI Powered</h3>
+                <p>Powered by AI models and updated with 2025 cut-offs and trends.</p>
+            </div>
+            <div class="card">
+                <div class="icon-box">🌐</div>
+                <h3>Pan-India</h3>
+                <p>Designed and validated by experts with real admission insights from across India.</p>
+            </div>
+            <div class="card">
+                <div class="icon-box">🛡️</div>
+                <h3>Trusted</h3>
+                <p>Students nationwide rely on our predictor for informed counselling choices.</p>
+            </div>
+            <div class="card">
+                <div class="icon-box">⚙️</div>
+                <h3>Flexible</h3>
+                <p>Enter marks or percentile – the tool works with both to give accurate outcomes.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="process-section">
+        <div class="section-header">
+            <h2>How Does It Work?</h2>
+            <p>Simple 3-step process to get your future sorted.</p>
+        </div>
+        <div class="steps-container">
+            <div class="step-box">
+                <div class="step-num">1</div>
+                <h3>Input Data</h3>
+                <p style="color:#888; font-size:0.9rem;">Enter your expected scores or percentile.</p>
+            </div>
+            <div class="step-box">
+                <div class="step-num">2</div>
+                <h3>AI Analysis</h3>
+                <p style="color:#888; font-size:0.9rem;">We compare your data with historical cutoffs.</p>
+            </div>
+            <div class="step-box">
+                <div class="step-num">3</div>
+                <h3>Get Results</h3>
+                <p style="color:#888; font-size:0.9rem;">View your Rank and matched colleges.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="benefits-section">
+        <div class="section-header">
+            <h2>Benefits of Using the Tool</h2>
+        </div>
+        <div class="grid-3">
+            <div class="card">
+                <h3>🗓️ Plan Ahead</h3>
+                <p>Know your expected rank early to make informed decisions about counselling strategies.</p>
+            </div>
+            <div class="card">
+                <h3>🧠 Smart Decisions</h3>
+                <p>Base decisions on real insights. Know if you're likely to make it to an IIT.</p>
+            </div>
+            <div class="card">
+                <h3>⏳ Time Saving</h3>
+                <p>No more scouring the web. The predictor compiles cutoffs and rank data in one click.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="ai-section">
+        <div class="ai-container">
+            <div class="ai-text">
+                <h2>AI and Data-Driven Accuracy</h2>
+                <p style="color:#a1a1a1; margin-top:1rem;">
+                    What makes our predictor accurate? It’s the blend of AI technology with real admission data.
+                    Our algorithm is trained on years of JEE trends.
+                </p>
+                <ul>
+                    <li>Past Opening & Closing Ranks</li>
+                    <li>Marks vs Percentile Distributions</li>
+                    <li>Category-Specific Cutoffs</li>
+                    <li>Real Admission Trends</li>
+                </ul>
+            </div>
+            <div class="ai-grid">
+                <div class="ai-card">
+                    <h3>90k+</h3>
+                    <small style="color:#888">Scores Analyzed</small>
+                </div>
+                <div class="ai-card">
+                    <h3>2026</h3>
+                    <small style="color:#888">Ready Logic</small>
+                </div>
+                <div class="ai-card">
+                    <h3>AI</h3>
+                    <small style="color:#888">Algorithm</small>
+                </div>
+                <div class="ai-card">
+                    <h3>100%</h3>
+                    <small style="color:#888">Secure</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="comparison-section">
+        <div class="section-header">
+            <h2>The PW Advantage</h2>
+        </div>
+        <table class="comp-table">
+            <thead>
+                <tr>
+                    <th>Feature</th>
+                    <th>PW IOI Predictor</th>
+                    <th>Others</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Backed by IIT Alumni</td>
+                    <td>✅ Yes</td>
+                    <td> ❌ No</td>
+                </tr>
+                <tr>
+                    <td>Real Data Analysis</td>
+                    <td>✅ Yes</td>
+                    <td>❌ Estimates</td>
+                </tr>
+                <tr>
+                    <td>Category Specific</td>
+                    <td>✅ Yes</td>
+                    <td>✅ Partial</td>
+                </tr>
+                <tr>
+                    <td>Free to Use</td>
+                    <td>✅ 100% Free</td>
+                    <td>❌ Paid/Login</td>
+                </tr>
+                <tr>
+                    <td>Trend Analysis</td>
+                    <td>✅ Yes</td>
+                    <td>❌ Estimates</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="faq-section">
+        <div class="section-header">
+            <h2>Frequently Asked Questions</h2>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-btn" onclick="toggleFaq(this)">Are JEE Main scores also accepted in other colleges and
+                institutes? <span>+</span></button>
+            <div class="faq-content">Yes, JEE Main scores are accepted by several other colleges and institutes besides
+                NITs, IIITs, and GFTIs. Some of these include CFTIs, state government-funded institutions, and other
+                private institutions.</div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-btn" onclick="toggleFaq(this)">Is JEE Rank Predictor Free to Use? <span>+</span></button>
+            <div class="faq-content">Yes, JEE Rank Predictor is Free on PW Platforms</div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-btn" onclick="toggleFaq(this)">What is JEE Rank Predictor? <span>+</span></button>
+            <div class="faq-content">JEE Rank Predictor is an online tool that predicts a candidate's All India Rank
+                (AIR) based on their expected JEE Main score.</div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-btn" onclick="toggleFaq(this)">What is the eligibility criteria to apply for NITs, IIITs
+                and GFTIs? <span>+</span></button>
+            <div class="faq-content">To apply for NITs, IIITs, and GFTIs, candidates must have appeared in JEE Main,
+                passed class 12th with Physics, Chemistry, and Mathematics as core subjects, and scored at least 75%
+                (65% for SC/ST/PwD candidates) in their class 12th or equivalent examination or be in the top 20
+                percentile in their respective board exams. Eligibility criteria may vary slightly, and candidates
+                should check the respective institute's website for more details.</div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-btn" onclick="toggleFaq(this)">What is the qualifying marks required for JEE Main?
+                <span>+</span></button>
+            <div class="faq-content">The qualifying marks required for JEE Main varies every year and depends on various
+                factors such as the number of students appearing for the exam, difficulty level of the exam, etc. The
+                National Testing Agency (NTA) determines the qualifying marks for JEE Main. Generally, candidates need
+                to score at least 75-80 percentile in their respective categories to be eligible for JEE Advanced.</div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-btn" onclick="toggleFaq(this)">Are JEE Main rank predictor tools reliable?
+                <span>+</span></button>
+            <div class="faq-content">JEE Main rank predictor tools can provide candidates with an estimated rank based
+                on their expected JEE Main score. However, the accuracy of the predicted rank can vary depending on
+                various factors such as the difficulty level of the exam, number of candidates who appeared for the
+                exam, and the actual cutoff marks. Therefore, the predicted rank should be considered as an estimate and
+                not an actual rank. Candidates should rely on the official JEE Main results to determine their actual
+                rank.</div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <!-- Left Side -->
+            <div class="footer-left">
+                <div class="footer-logo">
+                    <img src="./footerlogo.png" alt="PW IOI Logo" class="footer-logo-img">
+                    <div class="footer-logo-text">
+
+                    </div>
+                </div>
+
+                <p class="footer-tagline">PW Institute of Innovation- where learning meets hustle</p>
+                <p class="footer-desc">Step into the future of Management, Technology & Healthcare with innovation</p>
+
+
+            </div>
+
+            <!-- Right Side -->
+            <div class="footer-right">
+                <div class="footer-column">
+                    <h4>Programs Offered</h4>
+                    <span class="footer-line"></span>
+                    <ul class="footer-links">
+                        <li><a href="https://www.pwioi.com/technology/btech-computer-science-program?courseId=67fec08608f981d74c2e6197"
+                                target="_blank">4 Years Program in Computer Science</a></li>
+                        <li><a href="https://www.pwioi.com/management/bba-management-program?courseId=67fec09232e42cadfe4234f5"
+                                target="_blank">3 Years Management Program in Entrepreneurship & Technology</a></li>
+                    </ul>
+
+
+                </div>
+
+                <div class="footer-column">
+                    <h4>Other Links</h4>
+                    <span class="footer-line"></span>
+                    <ul class="footer-links">
+                        <li><a href="https://www.pwioi.com/admission-process?courseId=undefined"
+                                target="_blank">Admission Process</a></li>
+                    </ul>
+
+                    <div style="margin-top: 1.5rem;"></div>
+
+                    <div class="footer-socials">
+                        <a href="https://www.linkedin.com/school/pw-ioi/posts/?feedView=all" target="_blank"
+                            aria-label="LinkedIn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="currentColor">
+                                <path
+                                    d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                            </svg>
+                        </a>
+                        <a href="https://www.facebook.com/PWIOI/" target="_blank" aria-label="Facebook">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="currentColor">
+                                <path
+                                    d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z" />
+                            </svg>
+                        </a>
+                        <a href="https://www.youtube.com/@PW-IOI/featured" target="_blank" aria-label="YouTube">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="currentColor">
+                                <path
+                                    d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z" />
+                            </svg>
+                        </a>
+                        <a href="https://www.instagram.com/pw_ioi/" target="_blank" aria-label="Instagram">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="currentColor">
+                                <path
+                                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal-overlay" id="resultModal">
+        <div class="modal-box">
+            <h3>Predicted Rank</h3>
+            <h1 style="font-size:3.5rem; margin:1rem 0;" id="rankDisplay">--</h1>
+            <p style="color:#555; margin-bottom:1.5rem;">Based on your inputs and 2025 trends.</p>
+            <button class="submit-btn" style="background:black; color:white;" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>
